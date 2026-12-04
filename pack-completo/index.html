@@ -133,7 +133,7 @@
       .price-big { font-size: 52px; }
     }
   </style>
-  <!-- Meta Pixel Code (Fluya Academy) -->
+  <!-- Meta Pixel Oficial Fluya Academy (1291407299807119) + UTM Tracking Hotmart -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -143,11 +143,56 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1411830937289219');
   fbq('init', '1291407299807119');
   fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {content_name: 'Pase All-Access 4 Cursos Fluya Academy'});
+  fbq('track', 'ViewContent', {
+    content_name: 'Pase All-Access 4 Cursos Fluya Academy',
+    content_ids: ['9078034'],
+    content_type: 'product',
+    currency: 'USD',
+    value: 27.00
+  });
+  (function() {
+    var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'xcod', 'fbclid'];
+    var incoming = new URLSearchParams(window.location.search);
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('fluya_utm_params') || '{}'); } catch (e) {}
+    var hasNew = false;
+    TRACK_KEYS.forEach(function(k) {
+      var v = incoming.get(k);
+      if (v) { saved[k] = v; hasNew = true; }
+    });
+    if (hasNew) {
+      try { sessionStorage.setItem('fluya_utm_params', JSON.stringify(saved)); } catch (e) {}
+    }
+    function cleanPart(s) {
+      return (s || '').toString().replace(/[^a-zA-Z0-9_\-\.]/g, '_').slice(0, 60);
+    }
+    function decorateHotmart(rawHref) {
+      if (!Object.keys(saved).length) return rawHref;
+      try {
+        var u = new URL(rawHref, window.location.href);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function(k) {
+          if (saved[k] && !u.searchParams.has(k)) u.searchParams.set(k, saved[k]);
+        });
+        var srcVal = saved.src || [saved.utm_source, saved.utm_campaign, saved.utm_content].filter(Boolean).map(cleanPart).join('|');
+        var sckVal = saved.sck || [saved.utm_source, saved.utm_medium, saved.utm_campaign, saved.utm_content, saved.utm_term].filter(Boolean).map(cleanPart).join('|');
+        if (srcVal && !u.searchParams.has('src')) u.searchParams.set('src', srcVal.slice(0, 120));
+        if (sckVal && !u.searchParams.has('sck')) u.searchParams.set('sck', sckVal.slice(0, 160));
+        if (saved.xcod && !u.searchParams.has('xcod')) u.searchParams.set('xcod', saved.xcod);
+        return u.toString();
+      } catch (e) { return rawHref; }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(btn) {
+        btn.href = decorateHotmart(btn.getAttribute('href'));
+      });
+    });
+  })();
   </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
+  /></noscript>
 </head>
 <body>
 
