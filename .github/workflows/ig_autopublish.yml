@@ -1,0 +1,31 @@
+name: Fluya Academy Instagram Auto-Publisher (Dec 6-10)
+
+on:
+  schedule:
+    # Runs every 15 minutes in GitHub's cloud servers (even when your PC is off)
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: fluya-ig-autopublish
+  cancel-in-progress: false
+
+jobs:
+  publish-due-instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository with queued Reels & Carousels
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Instagram Graph API Cloud Publisher
+        env:
+          META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
+          META_GRAPH_VERSION: v22.0
+          IG_USER_ID: '17841429852577571'
+        run: python .github/scripts/ig_cloud_publisher.py
