@@ -248,7 +248,7 @@
         "thumb_ms": 2500,
         "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_NEW_ORG01_Personaje_2D_Mente_Errante_9x16.mp4",
         "is_ai_generated": true,
-        "publish_fb_live": true
+        "publish_fb_live": false
     },
     {
         "id": "NEW_ORG02_Cuaderno_5_Simbolos",
@@ -259,7 +259,7 @@
         "thumb_ms": 25000,
         "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_NEW_ORG02_Cuaderno_5_Simbolos_9x16.mp4",
         "is_ai_generated": true,
-        "publish_fb_live": true
+        "publish_fb_live": false
     },
     {
         "id": "NEW_ORG03_Test_15s_AudioCodigo",
@@ -270,6 +270,6 @@
         "thumb_ms": 2200,
         "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_NEW_ORG03_Test_15s_AudioCodigo_9x16.mp4",
         "is_ai_generated": true,
-        "publish_fb_live": true
+        "publish_fb_live": false
     }
 ]
