@@ -271,5 +271,78 @@
         "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_NEW_ORG03_Test_15s_AudioCodigo_9x16.mp4",
         "is_ai_generated": true,
         "publish_fb_live": false
+    },
+    {
+        "id": "CAR_2027_01_Propositos_Libros",
+        "kind": "carousel",
+        "schedule_cot": "2026-12-24 12:30",
+        "caption": "Seamos honestos: ¿cuántos libros compraste este año que siguen marcados en el capítulo 2? 😅📚\n\nNo es falta de disciplina ni falta de tiempo: el 90% de los adultos lee palabra por palabra como aprendió a los 7 años, y sus ojos retroceden casi el 30% del tiempo.\n\n✈️ Envíale este carrusel por DM a esa persona que ya está armando lista de libros para enero.\n\n🎁 Haz nuestro Test Gratis de Lectura (60 segundos) en el enlace de la bio o comenta «LECTURA» y te paso el acceso al protocolo de 21 días + App WPM (US$ 7.97 pago único, garantía 7 días).\n\n#Propositos2027 #HabitosDeLectura #LecturaEstrategica #FluyaAcademy",
+        "web_urls": [
+            "https://juandafluya.github.io/media_ig/CAR_2027_01_Propositos_Libros/slide_01.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_01_Propositos_Libros/slide_02.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_01_Propositos_Libros/slide_03.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_01_Propositos_Libros/slide_04.jpg"
+        ],
+        "is_ai_generated": true
+    },
+    {
+        "id": "REEL_2027_01_Torre_Libros",
+        "kind": "reel",
+        "schedule_cot": "2026-12-26 19:30",
+        "caption": "¿Otra vez comprando libros para el nuevo año mientras los anteriores siguen acumulando polvo en el capítulo 2? 📚\n\nNo tienes mala memoria: sin inspección previa de 5 minutos ni un puntero visual, tus ojos dan saltos atrás el 30% del tiempo y tu mente se desconecta.\n\nCon 3 ajustes mecánicos en solo 15 minutos al día (inspección + puntero en bloques + Técnica Feynman) puedes terminar y recordar 2 libros al mes.\n\n✈️ Envíaselo por DM a quien prometió leer más este año y comenta «LECTURA» para recibir el test gratis de 60s + el curso completo (15 clases + 4 Workbooks + App WPM por US$ 7.97).\n\n#LecturaEstrategica #Propositos2027 #ComprensionLectora #FluyaAcademy",
+        "repo_video": "media_ig/reels/REEL_2027_01_Torre_Libros_9x16.mp4",
+        "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_2027_01_Torre_Libros_9x16.mp4",
+        "thumb_ms": 900,
+        "is_ai_generated": true,
+        "publish_fb_live": true
+    },
+    {
+        "id": "REEL_2027_02_Ojo_Fovea_2Grados",
+        "kind": "reel",
+        "schedule_cot": "2026-12-30 19:30",
+        "caption": "Si alguien te prometió leer un libro entero en 15 minutos con tu subconsciente… tu biología ocular dice otra cosa 🧠🔬\n\nLa fóvea (la única zona de nitidez real de tu ojo) mide apenas 2 grados y enfoca de 2 a 3 palabras por fijación. Pasar páginas a 1.000 WPM solo desploma tu comprensión.\n\n💾 Guarda este video antes de pagar US$ 200+ en promesas vacías. Lo que sí funciona en 21 días es frenar regresiones oculares y entrenar bloques foveales 15 min/día con nuestra App Entrenadora WPM.\n\n👇 Comenta «LECTURA» y te envío el test gratuito + el protocolo completo por pago único de US$ 7.97 (garantía 7 días en Hotmart).\n\n#Neurociencia #LecturaRapida #ComprensionLectora #FluyaAcademy",
+        "repo_video": "media_ig/reels/REEL_2027_02_Ojo_Fovea_2Grados_9x16.mp4",
+        "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_2027_02_Ojo_Fovea_2Grados_9x16.mp4",
+        "thumb_ms": 900,
+        "is_ai_generated": true,
+        "publish_fb_live": true
+    },
+    {
+        "id": "CAR_2027_02_Test_Gratis_WPM",
+        "kind": "carousel",
+        "schedule_cot": "2027-01-02 12:30",
+        "caption": "¿A cuántas palabras por minuto lees entendiendo de verdad (no pasando la vista por encima)? ⏱️📖\n\nEl adulto promedio lee alrededor de 200 WPM y olvida la mitad en 24 horas. Con 15 minutos diarios de entrenamiento foveal y síntesis Feynman puedes duplicar tu lectura real y ahorrar más de 180 horas este año.\n\n🎁 Haz nuestro Test Gratuito de 60 segundos hoy mismo en el enlace de la bio (juandafluya.github.io/diagnostico/) o comenta «TEST» y te paso el enlace directo por DM.\n\n#TestDeLectura #VelocidadLectora #AprenderMasRapido #FluyaAcademy",
+        "web_urls": [
+            "https://juandafluya.github.io/media_ig/CAR_2027_02_Test_Gratis_WPM/slide_01.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_02_Test_Gratis_WPM/slide_02.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_02_Test_Gratis_WPM/slide_03.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_02_Test_Gratis_WPM/slide_04.jpg"
+        ],
+        "is_ai_generated": true
+    },
+    {
+        "id": "REEL_2027_03_24_Libros_2027",
+        "kind": "reel",
+        "schedule_cot": "2027-01-04 19:30",
+        "caption": "Imagina cerrar este año habiendo terminado 24 libros… y recordando de verdad lo que aplicaste en tu vida y tu trabajo ✨📚\n\nNo necesitas 2 horas libres cada noche (por eso la mayoría abandona en la segunda semana de enero). Solo necesitas un ritual exacto de 15 minutos al día:\n• 5 min: Inspección estructural del índice\n• 8 min: Lectura en bloques con puntero visual\n• 2 min: Ficha Feynman de 3 líneas\n\n💾 Guarda este plan para tu semana y haz el Test Gratis de 60s en el enlace de la bio, o comenta «LECTURA» para acceder al curso completo + App WPM por US$ 7.97.\n\n#Habitos2027 #LecturaEstrategica #ProductividadPersonal #FluyaAcademy",
+        "repo_video": "media_ig/reels/REEL_2027_03_24_Libros_2027_9x16.mp4",
+        "video_url": "https://juandafluya.github.io/media_ig/reels/REEL_2027_03_24_Libros_2027_9x16.mp4",
+        "thumb_ms": 900,
+        "is_ai_generated": true,
+        "publish_fb_live": true
+    },
+    {
+        "id": "CAR_2027_03_Pase_AllAccess_4_Cursos",
+        "kind": "carousel",
+        "schedule_cot": "2027-01-08 19:30",
+        "caption": "4 habilidades prácticas para multiplicar tus resultados este año — sin teoría de relleno ni mensualidades 🚀\n\nDesliza y conoce la colección completa de Fluya Academy:\n1️⃣ Lectura Estratégica + App Entrenadora WPM & Foveal\n2️⃣ IA Sin Código en 7 Días + Bóveda de +100 Prompts\n3️⃣ Cierres por WhatsApp Pro + Software CRM incluido\n4️⃣ Rostro Joven en 21 Días (Yoga Facial y Drenaje)\n\nPuedes empezar hoy con cualquiera desde US$ 7.97 o activar el Pase All-Access con los 4 cursos completos por un solo pago de US$ 27 (-76% OFF · garantía 7 días en Hotmart).\n\n👇 Toca el enlace de la bio o comenta «PASE» y te envío todos los detalles por DM.\n\n#Productividad2027 #CursosOnline #CrecimientoPersonal #FluyaAcademy",
+        "web_urls": [
+            "https://juandafluya.github.io/media_ig/CAR_2027_03_Pase_AllAccess_4_Cursos/slide_01.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_03_Pase_AllAccess_4_Cursos/slide_02.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_03_Pase_AllAccess_4_Cursos/slide_03.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_03_Pase_AllAccess_4_Cursos/slide_04.jpg",
+            "https://juandafluya.github.io/media_ig/CAR_2027_03_Pase_AllAccess_4_Cursos/slide_05.jpg"
+        ],
+        "is_ai_generated": false
     }
 ]
