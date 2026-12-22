@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IA Sin Código: Multiplica tu Productividad en 7 Días </title>
+    <title>IA Sin Código: Multiplica tu Productividad en 7 Días | Fluya Academy</title>
   <meta name="description" content="Aprende a usar ChatGPT, Gemini y Claude sin programar. 5 módulos en video + biblioteca de 100 prompts profesionales. Garantía de 7 días.">
   <link rel="canonical" href="https://juandafluya.github.io/ia-sin-codigo/">
   <meta property="og:type" content="website">
@@ -533,7 +533,9 @@
         }
     </style>
   <link rel="icon" type="image/png" href="../assets/img/favicon_fluya.png">
-  <!-- Meta Pixel Code (Pixel Oficial Fluya Academy: 1411830937289219) -->
+  <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pay.hotmart.com">
+  <!-- Meta Pixel Oficial Activo Fluya Academy (869716986200822) + UTM Tracking Hotmart -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -543,45 +545,67 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1411830937289219');
+  fbq('init', '869716986200822');
   fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {content_name: 'Curso IA Sin Codigo'});
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('a[href*="hotmart.com"]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        if(window.fbq) fbq('track', 'InitiateCheckout', {content_name: 'Curso IA Sin Codigo'});
+  fbq('track', 'ViewContent', {
+    content_name: 'Curso IA Sin Codigo',
+    content_type: 'product',
+    currency: 'USD',
+    value: 7.97
+  });
+  (function() {
+    var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'xcod', 'fbclid'];
+    var incoming = new URLSearchParams(window.location.search);
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('fluya_utm_params') || '{}'); } catch (e) {}
+    var hasNew = false;
+    TRACK_KEYS.forEach(function(k) {
+      var v = incoming.get(k);
+      if (v) { saved[k] = v; hasNew = true; }
+    });
+    if (hasNew) {
+      try { sessionStorage.setItem('fluya_utm_params', JSON.stringify(saved)); } catch (e) {}
+    }
+    function cleanPart(s) {
+      return (s || '').toString().replace(/[^a-zA-Z0-9_\-\.]/g, '_').slice(0, 60);
+    }
+    function decorateHotmart(rawHref) {
+      if (!Object.keys(saved).length) return rawHref;
+      try {
+        var u = new URL(rawHref, window.location.href);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function(k) {
+          if (saved[k] && !u.searchParams.has(k)) u.searchParams.set(k, saved[k]);
+        });
+        var srcVal = saved.src || [saved.utm_source, saved.utm_campaign, saved.utm_content].filter(Boolean).map(cleanPart).join('|');
+        var sckVal = saved.sck || [saved.utm_source, saved.utm_medium, saved.utm_campaign, saved.utm_content, saved.utm_term].filter(Boolean).map(cleanPart).join('|');
+        if (srcVal && !u.searchParams.has('src')) u.searchParams.set('src', srcVal.slice(0, 120));
+        if (sckVal && !u.searchParams.has('sck')) u.searchParams.set('sck', sckVal.slice(0, 160));
+        if (saved.xcod && !u.searchParams.has('xcod')) u.searchParams.set('xcod', saved.xcod);
+        return u.toString();
+      } catch (e) { return rawHref; }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      // Nota: InitiateCheckout y Purchase los dispara unicamente Hotmart para evitar eventos duplicados.
+      document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(btn) {
+        btn.href = decorateHotmart(btn.getAttribute('href'));
+        btn.removeAttribute('target');
+        btn.addEventListener('click', function() {
+          if (window.fbq) {
+            fbq('trackCustom', 'LandingCheckoutClick', {
+              content_name: 'Curso IA Sin Codigo',
+              currency: 'USD',
+              value: 7.97
+            });
+          }
+        });
       });
     });
-  });
+  })();
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1411830937289219&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=869716986200822&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-<!-- Meta Pixel Code (Fluya Academy) -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1291407299807119');
-fbq('track', 'PageView');
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      fbq('track', 'InitiateCheckout', {currency: 'COP', value: 92614});
-    });
-  });
-});
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -785,15 +809,15 @@ src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
                     <p style="font-size: 1.2rem; margin-bottom: 10px;">VALOR TOTAL: <span style="text-decoration: line-through;">$138 USD</span></p>
                     <p style="margin-bottom: 5px;">HOY EN OFERTA RELÁMPAGO POR SOLO:</p>
                     <div style="display: flex; justify-content: center; align-items: baseline;">
-                        <span class="price-strike">$67.00</span>
-                        <span class="price-final">$7.97</span>
+                        <span class="price-strike">US$ 67.00</span>
+                        <span class="price-final">US$ 7.97</span>
                     </div>
-                    <p style="margin-top: 8px; font-size: 0.98rem; color: #d0d0d8;">En Colombia: <strong>$27.339 COP</strong> pago único (o hasta 12 cuotas de <strong>$2.278 COP</strong> · Nequi, PSE o Tarjeta)</p>
+                    <p style="margin-top: 8px; font-size: 0.98rem; color: #d0d0d8;">Pago único · Hotmart convierte automáticamente a tu moneda local (+ impuestos si aplican) · Tarjeta, OXXO, Nequi, PSE, Yape o PayPal</p>
                 </div>
 
                 <div class="text-center" style="margin-top: 30px;">
-                    <a href="https://pay.hotmart.com/B107677790B?checkoutMode=10" target="_blank" class="btn btn-primary btn-pulse" style="width: 100%;">
-                        ¡QUIERO TODO ESTO POR SOLO $7.97 ($27.339 COP)!
+                    <a href="https://pay.hotmart.com/B107677790B?checkoutMode=10" class="btn btn-primary btn-pulse" style="width: 100%;">
+                        ¡QUIERO TODO ESTO POR SOLO US$ 7.97!
                     </a>
                     <p style="margin-top: 15px; font-size: 0.9rem; color: #888;">Pago único · Acceso inmediato de por vida · Sin mensualidades</p>
                 </div>
@@ -807,10 +831,10 @@ src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
                         ¿Atiendes clientes o vendes por WhatsApp y te dejan en «visto»?
                     </div>
                     <p style="font-size: 14px; color: #b0b0b8; margin-bottom: 12px; line-height: 1.5;">
-                        Suma o adquiere nuestro programa <strong>Cierres por WhatsApp Pro + 25 Guiones + Software CRM de Escritorio Incluido (Sin Mensualidades)</strong> con 63% OFF por solo <strong>$34.199 COP (US$ 9.97)</strong>:
+                        Suma o adquiere nuestro programa <strong>Cierres por WhatsApp Pro + 25 Guiones + Software CRM de Escritorio Incluido (Sin Mensualidades)</strong> con 63% OFF por solo <strong>US$ 9.97</strong>:
                     </p>
-                    <a href="https://pay.hotmart.com/T107683609V?checkoutMode=10" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #4ade80; font-weight: 700; font-size: 14px; text-decoration: none;">
-                        Ver oferta de Cierres por WhatsApp + Software CRM ($34.199 COP / US$ 9.97) →
+                    <a href="https://pay.hotmart.com/T107683609V?checkoutMode=10" style="display: inline-flex; align-items: center; gap: 8px; color: #4ade80; font-weight: 700; font-size: 14px; text-decoration: none;">
+                        Ver oferta de Cierres por WhatsApp + Software CRM (US$ 9.97) →
                     </a>
                 </div>
                 <!-- COMPLEMENTO LECTURA ESTRATEGICA + APP WPM -->
@@ -822,10 +846,10 @@ src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
                         ¿Olvidas lo que lees o tardas horas revisando libros, informes y contratos?
                     </div>
                     <p style="font-size: 14px; color: #b0b0b8; margin-bottom: 12px; line-height: 1.5;">
-                        Suma nuestro programa <strong>Lectura Estratégica y Comprensión Profunda (15 Clases + 4 Workbooks + App Entrenadora WPM &amp; Foveal Incluida)</strong> en oferta relámpago por solo <strong>$27.339 COP (US$ 7.97)</strong>:
+                        Suma nuestro programa <strong>Lectura Estratégica y Comprensión Profunda (15 Clases + 4 Workbooks + App Entrenadora WPM &amp; Foveal Incluida)</strong> en oferta relámpago por solo <strong>US$ 7.97</strong>:
                     </p>
-                    <a href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #C9A84C; font-weight: 700; font-size: 14px; text-decoration: none;">
-                        Ver oferta de Lectura Estratégica + App Entrenadora WPM ($27.339 COP / US$ 7.97) →
+                    <a href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" style="display: inline-flex; align-items: center; gap: 8px; color: #C9A84C; font-weight: 700; font-size: 14px; text-decoration: none;">
+                        Ver oferta de Lectura Estratégica + App Entrenadora WPM (US$ 7.97) →
                     </a>
                 </div>
             </div>
@@ -918,8 +942,8 @@ src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
             <h2 class="font-heading" style="font-size: 3rem; margin-bottom: 20px;">Tu productividad del futuro empieza HOY</h2>
             
             <div style="margin: 40px 0;">
-                <span class="price-strike">$67.00</span>
-                <span class="price-final">$7.97</span>
+                <span class="price-strike">US$ 67.00</span>
+                <span class="price-final">US$ 7.97</span>
             </div>
 
             <a href="https://pay.hotmart.com/B107677790B?checkoutMode=10" class="btn btn-primary btn-pulse" style="padding: 20px 50px; font-size: 1.4rem;">
@@ -964,20 +988,5 @@ src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
             });
         });
     </script>
-
-  <script>
-    // Pasa los parámetros de seguimiento (afiliado, src, sck, UTM) al checkout de Hotmart
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      if (!params.toString()) return;
-      document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
-        var url = new URL(a.href);
-        params.forEach(function (value, key) {
-          if (!url.searchParams.has(key)) url.searchParams.set(key, value);
-        });
-        a.href = url.toString();
-      });
-    })();
-  </script>
 </body>
 </html>

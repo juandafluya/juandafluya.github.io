@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fluya Academy">
   <meta property="og:title" content="Pase All-Access Fluya Academy — Los 4 Cursos + Software CRM + App WPM + 100 Prompts">
-  <meta property="og:description" content="Ahorra un 76%: lleva los 4 programas completos de por vida por US$ 27 (~26 € / $94.900 COP) con garantía de 7 días en Hotmart.">
+  <meta property="og:description" content="Ahorra un 76%: lleva los 4 programas completos de por vida por US$ 27 (pago único · Hotmart convierte a tu moneda local) con garantía de 7 días.">
   <meta property="og:image" content="https://juandafluya.github.io/assets/img/combo_all_access_600.jpg">
   <meta name="theme-color" content="#0B0F1A">
   <link rel="icon" type="image/png" href="../assets/img/favicon_fluya.png">
@@ -192,11 +192,12 @@
         btn.removeAttribute('target');
         btn.addEventListener('click', function() {
           if (window.fbq) {
+            var isBundle = (btn.id === 'comboCheckoutBtn');
             fbq('trackCustom', 'LandingCheckoutClick', {
-              content_name: 'Pase All-Access 4 Cursos Fluya Academy',
-              content_ids: ['9078034'],
+              content_name: isBundle ? 'Pase All-Access 4 Cursos Fluya Academy' : (btn.textContent || '').trim().slice(0, 80),
+              content_ids: isBundle ? ['9078034'] : [],
               currency: 'USD',
-              value: 27.00
+              value: isBundle ? 27.00 : 7.97
             });
           }
         });
@@ -320,7 +321,7 @@
       Activar mi Pase All-Access por US$ 27 en Hotmart →
     </a>
     <p id="comboHint" style="font-size:13px;color:var(--muted);margin-top:12px;">
-      Respaldado por garantía de 7 días de Hotmart · Si prefieres empezar hoy con 1 solo curso en oferta relámpago, elige cualquiera aquí abajo:
+      Pago seguro con Tarjeta, OXXO, Nequi, PSE, Yape o PayPal · Respaldado por garantía de 7 días de Hotmart. Si prefieres empezar hoy con 1 solo curso en oferta relámpago, elige cualquiera aquí abajo:
     </p>
 
     <div class="individual-strip">

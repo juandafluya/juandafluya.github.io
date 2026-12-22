@@ -14,7 +14,9 @@
   <meta property="og:url" content="https://juandafluya.github.io/diagnostico/">
   <meta name="theme-color" content="#070E1A">
   <link rel="icon" type="image/png" href="../assets/img/favicon_fluya.png">
-  <!-- Meta Pixel Code (Pixel Oficial Fluya Academy: 1411830937289219) -->
+  <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pay.hotmart.com">
+  <!-- Meta Pixel Oficial Activo Fluya Academy (869716986200822) + UTM Session Tracking -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -24,12 +26,43 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1411830937289219');
+  fbq('init', '869716986200822');
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {content_name: 'Hub Diagnostico Gratis 4 Cursos'});
+  (function() {
+    var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'xcod', 'fbclid'];
+    var incoming = new URLSearchParams(window.location.search);
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('fluya_utm_params') || '{}'); } catch (e) {}
+    var hasNew = false;
+    TRACK_KEYS.forEach(function(k) {
+      var v = incoming.get(k);
+      if (v) { saved[k] = v; hasNew = true; }
+    });
+    if (hasNew) {
+      try { sessionStorage.setItem('fluya_utm_params', JSON.stringify(saved)); } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var tab = incoming.get('tab') || (window.location.hash || '').replace('#', '');
+      if (tab && document.getElementById('panel-' + tab)) {
+        var btn = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
+        if (btn && typeof openTab === 'function') openTab(tab, btn);
+      }
+      if (!Object.keys(saved).length) return;
+      document.querySelectorAll('a.cta-link, a.back-link').forEach(function(a) {
+        try {
+          var u = new URL(a.getAttribute('href'), window.location.href);
+          TRACK_KEYS.forEach(function(k) {
+            if (saved[k] && !u.searchParams.has(k)) u.searchParams.set(k, saved[k]);
+          });
+          a.href = u.toString();
+        } catch (e) {}
+      });
+    });
+  })();
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1411830937289219&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=869716986200822&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,28 +354,28 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('lectura', this)">
+      <button class="tab-btn active" data-tab="lectura" onclick="openTab('lectura', this)">
         <span class="ico">📚</span>
         <div>
           <div>Test de Lectura WPM</div>
           <small style="color:var(--gold);font-weight:600;">Velocidad × Comprensión</small>
         </div>
       </button>
-      <button class="tab-btn" onclick="openTab('ia', this)">
+      <button class="tab-btn" data-tab="ia" onclick="openTab('ia', this)">
         <span class="ico">🤖</span>
         <div>
           <div>Constructor de Prompt</div>
           <small style="color:var(--cyan);font-weight:600;">4 Bloques Sin Código</small>
         </div>
       </button>
-      <button class="tab-btn" onclick="openTab('whatsapp', this)">
+      <button class="tab-btn" data-tab="whatsapp" onclick="openTab('whatsapp', this)">
         <span class="ico">💬</span>
         <div>
           <div>Calculadora WhatsApp</div>
           <small style="color:var(--green);font-weight:600;">Fuga de Ventas + Guion</small>
         </div>
       </button>
-      <button class="tab-btn" onclick="openTab('rostro', this)">
+      <button class="tab-btn" data-tab="rostro" onclick="openTab('rostro', this)">
         <span class="ico">🌸</span>
         <div>
           <div>Mapa Facial 3 Min</div>
@@ -354,7 +387,7 @@
     <!-- PANEL 1: LECTURA -->
     <div id="panel-lectura" class="panel active">
       <h2 class="panel-title">📚 Test Oficial de Velocidad Real de Lectura (WPM)</h2>
-      <p class="panel-sub">Pulsa <strong>«Iniciar Cronómetro»</strong>, lee el siguiente fragmento de 160 palabras a tu ritmo natural y al terminar pulsa <strong>«Ya terminé de leer»</strong> para medir tu velocidad efectiva con comprensión real.</p>
+      <p class="panel-sub">Pulsa <strong>«Iniciar Cronómetro»</strong>, lee el siguiente fragmento a tu ritmo natural y al terminar pulsa <strong>«Ya terminé de leer»</strong> para medir tu velocidad efectiva con comprensión real.</p>
 
       <div class="timer-bar">
         <div>
@@ -408,7 +441,7 @@
             <strong style="color:#fff;font-size:16px;">¿Quieres duplicar tu WPM real en 21 días con nuestra App Foveal?</strong>
             <div style="color:var(--muted);font-size:14px;">Incluye 15 clases HD + 4 Workbooks PDF + App Interactiva Entrenadora WPM & Foveal.</div>
           </div>
-          <a class="cta-link" href="../lectura-estrategica/">Ver Curso + App WPM (US$ 24.97) →</a>
+          <a class="cta-link" href="../lectura-estrategica/">Ver Curso + App WPM (Hoy US$ 7.97) →</a>
         </div>
       </div>
     </div>
@@ -447,7 +480,7 @@
             <strong style="color:#fff;font-size:16px;">¿Quieres nuestra Bóveda con +100 Prompts Profesionales listos para copiar?</strong>
             <div style="color:var(--muted);font-size:14px;">Ahorra +10 horas a la semana dominando ChatGPT, Claude y Gemini sin saber programar.</div>
           </div>
-          <a class="cta-link" style="background:var(--cyan);" href="../ia-sin-codigo/">Ver Curso IA Sin Código (US$ 24.99) →</a>
+          <a class="cta-link" style="background:var(--cyan);" href="../ia-sin-codigo/">Ver Curso IA Sin Código (Hoy US$ 7.97) →</a>
         </div>
       </div>
     </div>
@@ -477,7 +510,7 @@
             <strong style="color:#fff;font-size:16px;">Recibe los +35 Guiones de Cierre + Nuestro Software CRM Fluya Incluido</strong>
             <div style="color:var(--muted);font-size:14px;">Organiza tus chats en un tablero visual sin pagar mensualidades.</div>
           </div>
-          <a class="cta-link" style="background:var(--green);" href="../whatsapp/">Ver Curso WhatsApp + CRM (US$ 19.99) →</a>
+          <a class="cta-link" style="background:var(--green);" href="../whatsapp/">Ver Curso WhatsApp + CRM (Hoy US$ 9.97) →</a>
         </div>
       </div>
     </div>
@@ -505,7 +538,7 @@
             <strong style="color:#fff;font-size:16px;">¿Quieres las rutinas en video HD paso a paso + Calendario de 21 Días?</strong>
             <div style="color:var(--muted);font-size:14px;">Rejuvenece y tonifica los 43 músculos de tu rostro desde casa en 10 minutos al día.</div>
           </div>
-          <a class="cta-link" style="background:var(--rose);" href="../rostro-joven/">Ver Programa Rostro Joven (US$ 19.99) →</a>
+          <a class="cta-link" style="background:var(--rose);" href="../rostro-joven/">Ver Programa Rostro Joven (Hoy US$ 7.97) →</a>
         </div>
       </div>
     </div>
@@ -537,10 +570,11 @@
       document.getElementById('wpm-quiz').style.display = 'block';
     }
     function calcWPM() {
-      const words = 148;
+      const passageEl = document.getElementById('reading-passage');
+      const words = passageEl.innerText.trim().split(/\s+/).length;
       const rawWPM = Math.round((words / elapsedSec) * 60);
-      const q1 = parseInt(document.querySelector('input[name="q1"]:checked').value || '1');
-      const q2 = parseInt(document.querySelector('input[name="q2"]:checked').value || '1');
+      const q1 = parseInt((document.querySelector('input[name="q1"]:checked') || {value:'0'}).value);
+      const q2 = parseInt((document.querySelector('input[name="q2"]:checked') || {value:'0'}).value);
       const comp = Math.round(((q1 + q2) / 2) * 100);
       const realWPM = Math.round(rawWPM * (Math.max(comp, 50) / 100));
       document.getElementById('res-wpm-raw').innerText = rawWPM;
@@ -549,6 +583,7 @@
       document.getElementById('res-wpm-advice').innerHTML =
         `Con un ritmo actual de <strong>${realWPM} WPM efectivos</strong>, eliminando el 30% de regresiones con el <strong>Puntero Visual</strong> y entrenando el <strong>Chunking Foveal</strong> puedes subir a <strong>${Math.round(realWPM * 1.65)} WPM reales</strong> en 21 días, ahorrando más de <strong>180 horas de lectura al año</strong>.`;
       document.getElementById('wpm-result').style.display = 'block';
+      if (window.fbq) fbq('trackCustom', 'DiagnosticCompleted', {tool: 'lectura_wpm', wpm: realWPM});
     }
 
     function buildPrompt() {
