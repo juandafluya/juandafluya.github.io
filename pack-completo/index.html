@@ -133,7 +133,9 @@
       .price-big { font-size: 52px; }
     }
   </style>
-  <!-- Meta Pixel Oficial Fluya Academy (1291407299807119) + UTM Tracking Hotmart -->
+  <!-- Meta Pixel Oficial Activo Fluya Academy (869716986200822) + UTM Tracking Hotmart -->
+  <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pay.hotmart.com">
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -143,7 +145,7 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1291407299807119');
+  fbq('init', '869716986200822');
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {
     content_name: 'Pase All-Access 4 Cursos Fluya Academy',
@@ -184,14 +186,26 @@
       } catch (e) { return rawHref; }
     }
     document.addEventListener('DOMContentLoaded', function() {
+      // Nota: InitiateCheckout y Purchase los dispara unicamente Hotmart para evitar eventos duplicados.
       document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(btn) {
         btn.href = decorateHotmart(btn.getAttribute('href'));
+        btn.removeAttribute('target');
+        btn.addEventListener('click', function() {
+          if (window.fbq) {
+            fbq('trackCustom', 'LandingCheckoutClick', {
+              content_name: 'Pase All-Access 4 Cursos Fluya Academy',
+              content_ids: ['9078034'],
+              currency: 'USD',
+              value: 27.00
+            });
+          }
+        });
       });
     });
   })();
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=869716986200822&ev=PageView&noscript=1"
   /></noscript>
 </head>
 <body>
@@ -300,9 +314,9 @@
     <h2 style="font-size:32px;margin-bottom:8px;">Pase All-Access Fluya Academy (4 en 1)</h2>
     <div class="price-old">Valor por separado: US$ 113.91</div>
     <div class="price-big">US$ 27</div>
-    <div class="price-alt">🇪🇺 ~26 € en Europa · 🇨🇴 ~$94.900 COP en Colombia · Pago único de por vida</div>
+    <div class="price-alt">Pago único de por vida · Hotmart convierte automáticamente a tu moneda local (+ impuestos si aplican)</div>
 
-    <a id="comboCheckoutBtn" class="cta-main" href="https://pay.hotmart.com/T108675519E?checkoutMode=10" target="_blank" rel="noopener">
+    <a id="comboCheckoutBtn" class="cta-main" href="https://pay.hotmart.com/T108675519E?checkoutMode=10">
       Activar mi Pase All-Access por US$ 27 en Hotmart →
     </a>
     <p id="comboHint" style="font-size:13px;color:var(--muted);margin-top:12px;">
@@ -312,10 +326,10 @@
     <div class="individual-strip">
       <strong>Acceso inmediato individual en Hotmart (Oferta Relámpago):</strong>
       <div class="ind-links">
-        <a href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" target="_blank" rel="noopener">Lectura Estratégica · US$ 7.97</a>
-        <a href="https://pay.hotmart.com/B107677790B?checkoutMode=10" target="_blank" rel="noopener">IA Sin Código · US$ 7.97</a>
-        <a href="https://pay.hotmart.com/T107683609V?checkoutMode=10" target="_blank" rel="noopener">WhatsApp Pro + CRM · US$ 9.97</a>
-        <a href="https://pay.hotmart.com/W107680925C?checkoutMode=10" target="_blank" rel="noopener">Rostro Joven 21 Días · US$ 7.97</a>
+        <a href="https://pay.hotmart.com/Q108091772E?checkoutMode=10">Lectura Estratégica · US$ 7.97</a>
+        <a href="https://pay.hotmart.com/B107677790B?checkoutMode=10">IA Sin Código · US$ 7.97</a>
+        <a href="https://pay.hotmart.com/T107683609V?checkoutMode=10">WhatsApp Pro + CRM · US$ 9.97</a>
+        <a href="https://pay.hotmart.com/W107680925C?checkoutMode=10">Rostro Joven 21 Días · US$ 7.97</a>
       </div>
     </div>
   </section>
@@ -324,20 +338,5 @@
 <footer>
   <p>© 2026 Fluya Academy · JuanDa Fluya · Todos los derechos reservados · Soporte: juandafluya@gmail.com</p>
 </footer>
-
-<script>
-// HotLink oficial del Combo All-Access en Hotmart (ID 9078034 — US$ 27.00):
-const COMBO_HOTMART_URL = "https://pay.hotmart.com/T108675519E?checkoutMode=10";
-if (COMBO_HOTMART_URL) {
-  const btn = document.getElementById("comboCheckoutBtn");
-  btn.href = COMBO_HOTMART_URL;
-  btn.target = "_blank";
-  btn.rel = "noopener";
-  btn.textContent = "Activar mi Pase All-Access por US$ 27 en Hotmart →";
-  btn.addEventListener("click", () => {
-    if (window.fbq) fbq("track", "InitiateCheckout", {content_name: "Pase All-Access 4 Cursos", currency: "USD", value: 27});
-  });
-}
-</script>
 </body>
 </html>

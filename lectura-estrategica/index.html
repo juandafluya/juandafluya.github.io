@@ -15,6 +15,8 @@
   <meta property="og:url" content="https://juandafluya.github.io/lectura-estrategica/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0C0F1A">
+  <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pay.hotmart.com">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -461,7 +463,7 @@
       * { transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
-  <!-- Meta Pixel Oficial Fluya Academy (1291407299807119) + UTM Tracking Hotmart -->
+  <!-- Meta Pixel Oficial Activo Fluya Academy (869716986200822) + UTM Tracking Hotmart -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -471,7 +473,6 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1291407299807119');
   fbq('init', '869716986200822');
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', {
@@ -522,16 +523,19 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      // Nota: InitiateCheckout y Purchase los dispara unicamente Hotmart para evitar eventos duplicados.
       document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(btn) {
         btn.href = decorateUrl(btn.getAttribute('href'), true);
+        btn.removeAttribute('target');
         btn.addEventListener('click', function() {
-          fbq('track', 'InitiateCheckout', {
-            content_name: 'Curso Lectura Estrategica y Comprension Profunda',
-            content_ids: ['8759604'],
-            content_type: 'product',
-            currency: 'USD',
-            value: 7.97
-          });
+          if (window.fbq) {
+            fbq('trackCustom', 'LandingCheckoutClick', {
+              content_name: 'Curso Lectura Estrategica y Comprension Profunda',
+              content_ids: ['8759604'],
+              currency: 'USD',
+              value: 7.97
+            });
+          }
         });
       });
       document.querySelectorAll('a[href*="pack-completo"]').forEach(function(link) {
@@ -541,8 +545,6 @@
   })();
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1291407299807119&ev=PageView&noscript=1"
-  /><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=869716986200822&ev=PageView&noscript=1"
   /></noscript>
 </head>
@@ -555,7 +557,7 @@
       <a class="nav-link" href="#diagnostico">Diagnóstico</a>
       <a class="nav-link" href="#programa">Temario</a>
       <a class="nav-link" href="../pack-completo/">Pase 4 Cursos</a>
-      <a class="nav-cta" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" target="_blank" rel="noopener">Empezar hoy · US$ 7.97</a>
+      <a class="nav-cta" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10">Empezar hoy · US$ 7.97</a>
     </div>
   </div>
 </nav>
@@ -585,7 +587,7 @@
       </div>
     </div>
 
-    <a class="cta-btn" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" target="_blank" rel="noopener">
+    <a class="cta-btn" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10">
       Quiero acceder hoy por US$ 7.97 (pago único)
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
@@ -807,10 +809,10 @@
           <li><strong>Bono #2:</strong> Kit imprimible de Fichas de Inspección y Feynman</li>
           <li><strong>Garantía de 7 días</strong> 100% respaldada por Hotmart</li>
         </ul>
-        <a class="cta-btn" style="width:100%;" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" target="_blank" rel="noopener">
+        <a class="cta-btn" style="width:100%;" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10">
           Entrar ahora por US$ 7.97 →
         </a>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">Pago seguro en Hotmart con Tarjeta, PayPal, Saldo Hotmart, Nequi, PSE, Yape o pago local.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">Pago seguro en Hotmart con Tarjeta, OXXO, Nequi, PSE, Yape, PayPal o pago local.</p>
       </div>
 
       <div class="bundle-card">
@@ -826,7 +828,7 @@
           </ul>
           <div style="margin-bottom:18px;">
             <span style="color:#8C97B8;text-decoration:line-through;font-size:15px;">Valor regular: US$ 114</span>
-            <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:800;color:#FFF;line-height:1.1;">US$ 27 <span style="font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--gold-hi);font-weight:700;">(~26 € / $94.900 COP)</span></div>
+            <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:800;color:#FFF;line-height:1.1;">US$ 27 <span style="font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--gold-hi);font-weight:700;">(pago único · moneda local en Hotmart)</span></div>
           </div>
         </div>
         <a class="bundle-btn" href="../pack-completo/">Ver el Pase All-Access (4 Cursos) →</a>
@@ -883,7 +885,7 @@
 
 <div class="sticky-bar">
   <div class="sticky-txt">Lectura Estratégica + 4 Workbooks + App WPM · <span>Hoy US$ 7.97 (pago único)</span></div>
-  <a class="sticky-cta" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10" target="_blank" rel="noopener">Empezar hoy →</a>
+  <a class="sticky-cta" href="https://pay.hotmart.com/Q108091772E?checkoutMode=10">Empezar hoy →</a>
 </div>
 
 <script>
